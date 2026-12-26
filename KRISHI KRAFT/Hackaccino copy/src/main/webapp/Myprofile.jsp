@@ -23,7 +23,7 @@
                 // Connect to the database
                 String url = "jdbc:mysql://localhost:3306/hackaccino";
                 String username = "root";
-                String password = "saini_dev79";
+                String password = "CHANGE_ME_DB_PASSWORD";
                 Connection connection = DriverManager.getConnection(url, username, password);
 
                 // Create a statement

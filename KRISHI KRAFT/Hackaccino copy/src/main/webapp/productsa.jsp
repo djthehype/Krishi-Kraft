@@ -60,7 +60,7 @@
             <% 
                 try {
                     // Establishing Database Connection
-                    Connection con = DriverManager.getConnection("jdbc:mysql://localhost:3306/hackaccino", "root", "saini_dev79");
+                    Connection con = DriverManager.getConnection("jdbc:mysql://localhost:3306/hackaccino", "root", "CHANGE_ME_DB_PASSWORD");
                     
                     // Preparing SQL Query
                     String sql = "SELECT * FROM product";

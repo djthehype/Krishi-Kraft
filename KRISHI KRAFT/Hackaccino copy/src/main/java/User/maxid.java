@@ -13,7 +13,7 @@ public class maxid {
 	public int retid() throws SQLException, ClassNotFoundException{
         Class.forName("com.mysql.jdbc.Driver");
         
-        Connection  conn = DriverManager.getConnection("jdbc:mysql://localhost:3306/hackaccino", "root", "saini_dev79");
+        Connection  conn = DriverManager.getConnection("jdbc:mysql://localhost:3306/hackaccino", "root", "CHANGE_ME_DB_PASSWORD");
         int s=0;
         PreparedStatement stmt = conn.prepareStatement("select max(userid) from userregister");
         ResultSet rs=stmt.executeQuery();  

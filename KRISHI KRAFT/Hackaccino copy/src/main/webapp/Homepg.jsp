@@ -269,6 +269,6 @@
 </script>
 
 <!-- Replace YOUR_API_KEY with your actual Google Maps API key -->
-<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDIzoIBn82Z1fWqsemmQba1am1OG6ilXF4&callback=initMap" async defer></script>
+<script src="https://maps.googleapis.com/maps/api/js?key=YOUR_GOOGLE_MAPS_API_KEY&callback=initMap" async defer></script>
 </body>
 </html>

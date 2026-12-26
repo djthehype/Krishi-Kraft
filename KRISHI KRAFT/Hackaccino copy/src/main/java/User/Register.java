@@ -48,7 +48,7 @@ public class Register extends HttpServlet {
         String usertype=request.getParameter("usertype");
 
        out.println(userid);
-        	Connection con = DriverManager.getConnection("jdbc:mysql://localhost:3306/hackaccino", "root", "saini_dev79");
+        	Connection con = DriverManager.getConnection("jdbc:mysql://localhost:3306/hackaccino", "root", "CHANGE_ME_DB_PASSWORD");
             PreparedStatement stmt = con.prepareStatement("insert into userregister values (?, ?, ?, ? ,? ,? ,?, ?, ?,? )");
 
             stmt.setInt(1, userid);
@@ -86,7 +86,7 @@ public class Register extends HttpServlet {
 
     public void destroy() {
         try {
-        	Connection con = DriverManager.getConnection("jdbc:mysql://localhost:3306/hackaccino", "root", "saini_dev79");
+        	Connection con = DriverManager.getConnection("jdbc:mysql://localhost:3306/hackaccino", "root", "CHANGE_ME_DB_PASSWORD");
             if (con != null) {
                 con.close();
             }

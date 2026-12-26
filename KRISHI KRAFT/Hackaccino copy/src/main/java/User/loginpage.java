@@ -28,7 +28,7 @@ public class loginpage extends HttpServlet {
         try {
         
             Class.forName("com.mysql.cj.jdbc.Driver");
-            Connection con = DriverManager.getConnection("jdbc:mysql://localhost:3306/hackaccino", "root", "saini_dev79");
+            Connection con = DriverManager.getConnection("jdbc:mysql://localhost:3306/hackaccino", "root", "CHANGE_ME_DB_PASSWORD");
 
             PreparedStatement stmt = con.prepareStatement("select * from userregister where UEID=? and UPWD =? and UTYPE=?");
 

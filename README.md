@@ -41,7 +41,7 @@ A full-stack platform that tackles crop-residue (stubble) burning in Punjab and 
 | Backend | Node.js, Express 5, Zod, bcryptjs, jsonwebtoken |
 | Database | PostgreSQL 16 (`pg`, raw SQL, transactions, row locks, Haversine distance in SQL) |
 | Data | NASA FIRMS VIIRS active-fire detections |
-| Testing | Node's built-in test runner + Supertest against a real Postgres (131 tests) |
+| Testing | Node's built-in test runner + Supertest against a real Postgres (132 tests) |
 | DevOps | Docker Compose, GitHub Actions CI, Railway |
 
 ## Live demo

@@ -1,0 +1,38 @@
+name: krishi-kraft
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: krishi
+      POSTGRES_PASSWORD: krishi
+      POSTGRES_DB: krishikraft
+    ports:
+      - "5434:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U krishi -d krishikraft"]
+      interval: 3s
+      retries: 20
+
+  api:
+    build: ./server
+    environment:
+      DATABASE_URL: postgres://krishi:krishi@db:5432/krishikraft
+      JWT_SECRET: ${JWT_SECRET:-change-me-in-real-deployments}
+      NODE_ENV: production
+      FIRMS_MAP_KEY: ${FIRMS_MAP_KEY:-}
+    depends_on:
+      db:
+        condition: service_healthy
+
+  client:
+    build: ./client
+    ports:
+      - "8081:80"
+    depends_on:
+      - api
+
+volumes:
+  pgdata:

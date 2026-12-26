@@ -1,0 +1,28 @@
+# Rendered at container start by the nginx image (envsubst) from environment variables:
+#   PORT          port to listen on          (Railway injects its own; default 80)
+#   API_UPSTREAM  host:port of the Express API (default api:4000 for docker compose)
+#   DNS_RESOLVER  resolver used to look up the API (Docker: 127.0.0.11, Railway: [fd12::10])
+server {
+  listen ${PORT};
+  listen [::]:${PORT};
+  root /usr/share/nginx/html;
+  index index.html;
+
+  resolver ${DNS_RESOLVER} valid=10s ipv6=on;
+
+  # API requests go to the Express container. The upstream is held in a variable so
+  # nginx re-resolves it at request time instead of caching one IP forever.
+  location /api/ {
+    set $upstream ${API_UPSTREAM};
+    proxy_pass http://$upstream;
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto $http_x_forwarded_proto;
+  }
+
+  # Single-page app: unknown paths fall back to index.html
+  location / {
+    try_files $uri /index.html;
+  }
+}

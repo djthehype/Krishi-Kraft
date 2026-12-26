@@ -59,6 +59,13 @@ describe('serving the SPA from the API', () => {
     assert.match(csp, /object-src 'none'/);
   });
 
+  test('browsers send our origin as the Referer, which OpenStreetMap requires for map tiles', async () => {
+    const res = await request(app).get('/');
+    assert.equal(res.headers['referrer-policy'], 'strict-origin-when-cross-origin');
+    // The API itself must not fall back to helmet's default, which strips the Referer from tile requests.
+    assert.notEqual((await request(app).get('/api/health')).headers['referrer-policy'], 'no-referrer');
+  });
+
   test('without a static folder the app serves no SPA', async () => {
     const { createApp } = await import('../src/app.js');
     const res = await request(createApp({ staticDir: null })).get('/market/1');

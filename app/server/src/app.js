@@ -23,6 +23,9 @@ export function createApp({ staticDir = config.staticDir } = {}) {
   app.disable('x-powered-by');
   app.set('trust proxy', config.trustProxy);
   app.use(helmet({
+    // OpenStreetMap's tile policy requires a valid Referer, so send our origin (never the full URL) cross-origin.
+    // helmet's default, no-referrer, made the browser strip it and OSM answered 403 "Access blocked".
+    referrerPolicy: { policy: 'strict-origin-when-cross-origin' },
     contentSecurityPolicy: {
       useDefaults: true,
       directives: { 'img-src': ["'self'", 'data:', ...OSM_TILES] },

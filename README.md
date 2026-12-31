@@ -127,4 +127,4 @@ React SPA ──/api──▶ nginx ──▶ Express API ──▶ PostgreSQL
 
 ## Legacy prototype
 
-The original Java servlet/JSP + MySQL prototype (2024 hackathon) is kept in `KRISHI KRAFT/` for history. It stored plain-text passwords, had a hard-coded admin login, showed a map of six hard-coded sample circles and had no marketplace or incentive logic. That is what this rewrite replaces. Credentials that were committed to it have been removed from the current files.
+The original Java servlet/JSP + MySQL prototype (2024 hackathon) is kept in [`legacy/java-prototype/`](legacy/java-prototype/) for history only, clearly marked as insecure and not for use. It stored plain-text passwords, had a hard-coded admin login, showed a map of six hard-coded sample circles and had no marketplace or incentive logic. That is what this rewrite replaces. Credentials that were committed to it have been removed from the current files.
